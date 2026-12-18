@@ -19,7 +19,7 @@ set_exception_handler(function (Throwable $error) {
 });
 $theme = $tenant . '/dabory/themes/nsh01m01b01x';
 $core = realpath($tenant . '/resources/views/front/dabory/pro/news');
-$package = $theme . '/vendor/dabory/news-views/resources/views/news';
+$package = $theme . '/vendor/dabory/dbr-news-views/resources/views/news';
 $prefix = 'front.dabory.pro.news.';
 $factory = $app->make('view');
 $composer = in_array($mode, ['composer', 'vendor'], true);
@@ -41,7 +41,7 @@ foreach (new RecursiveIteratorIterator(new RecursiveDirectoryIterator($core, Fil
 if ($composer) {
     $finder = new App\Services\NewsViewFinder(new Illuminate\View\FileViewFinder(new Illuminate\Filesystem\Filesystem(), []), new App\Services\NewsViewSource());
     foreach (['dbrx2610.families.h01.top', 'dbrx2610.partials.section', 'dbrx2610.layouts.details-plain'] as $name) {
-        if (strpos($finder->find($prefix . $name), '/vendor/dabory/news-views/') === false) { throw new RuntimeException('Depends on standard finder'); }
+        if (strpos($finder->find($prefix . $name), '/vendor/dabory/dbr-news-views/') === false) { throw new RuntimeException('Depends on standard finder'); }
     }
     $source = new App\Services\NewsViewSource('/nonexistent-other-theme');
     try {
